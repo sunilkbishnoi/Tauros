@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(self), geolocation=()" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://s3.tradingview.com https://www.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://coin-images.coingecko.com https://assets.coingecko.com https://www.coindesk.com https://s3.tradingview.com; font-src 'self' data:; connect-src 'self' https://api.coingecko.com https://s3.tradingview.com https://www.tradingview.com; frame-src https://s3.tradingview.com https://www.tradingview.com https://s.tradingview.com; worker-src 'self' blob:"
+        }
+      ]
+    }
+  ]
+}

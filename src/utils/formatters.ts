@@ -1,33 +1,36 @@
-
-import { cn } from "@/lib/utils";
-
-// Define the conversion rate in one place for consistency
-const USD_TO_INR_RATE = 83.12;
-
+// Format a value that is already denominated in the requested currency.
 export function formatCurrency(value: number, currency: string) {
-  // Always handle the conversion here based on the required currency
-  const convertedValue = currency === 'USD' ? value / USD_TO_INR_RATE : value;
-  
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
+  if (!Number.isFinite(value)) {
+    return "Unavailable";
+  }
+
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
     currency: currency,
     maximumFractionDigits: 2,
-  }).format(convertedValue);
+  }).format(value);
 }
 
 export function formatPercentage(value: number) {
-  return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+  if (!Number.isFinite(value)) {
+    return "Unavailable";
+  }
+  return `${value >= 0 ? "+" : ""}${value.toFixed(2)}%`;
 }
 
 export function formatMarketCap(num: number, currency: string) {
-  if (currency === 'USD') {
-    // Format in millions for USD
-    return `$${(num / USD_TO_INR_RATE / 1000000).toFixed(2)}M`;
-  } else {
-    // Format in crores for INR
-    return `₹${(num / 10000000).toFixed(2)}Cr`;
+  if (!Number.isFinite(num) || num <= 0) {
+    return "Unavailable";
   }
+  if (currency === "USD") {
+    return `$${(num / 1000000).toFixed(2)}M`;
+  }
+  return `₹${(num / 10000000).toFixed(2)}Cr`;
 }
 
-// Export the conversion rate for use in other components
-export const CURRENCY_CONVERSION_RATE = USD_TO_INR_RATE;
+export function formatPercentChange(value: number | null | undefined) {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return "Unavailable";
+  }
+  return `${Math.abs(value).toFixed(2)}%`;
+}

@@ -80,7 +80,37 @@ export default function News() {
               <TabsTrigger value="stocks">Stocks</TabsTrigger>
             </TabsList>
 
-            <TabsContent value={activeTab} className="space-y-4">
+            <TabsContent value="all" className="space-y-4">
+              {error ? (
+                <Card>
+                  <CardContent className="text-center py-6">
+                    <p className="text-muted-foreground">Failed to load news. Please try again later.</p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <NewsList
+                  news={filteredNews}
+                  isLoading={isLoading}
+                  formatDate={formatDate}
+                />
+              )}
+            </TabsContent>
+            <TabsContent value="crypto" className="space-y-4">
+              {error ? (
+                <Card>
+                  <CardContent className="text-center py-6">
+                    <p className="text-muted-foreground">Failed to load news. Please try again later.</p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <NewsList
+                  news={filteredNews}
+                  isLoading={isLoading}
+                  formatDate={formatDate}
+                />
+              )}
+            </TabsContent>
+            <TabsContent value="stocks" className="space-y-4">
               {error ? (
                 <Card>
                   <CardContent className="text-center py-6">

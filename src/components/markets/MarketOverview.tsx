@@ -28,13 +28,14 @@ export function MarketOverview({ onAIAnalysis }: MarketOverviewProps) {
   // Calculate market metrics
   const btcDominance = globalData?.market_cap_percentage?.btc?.toFixed(1) || '0';
   const ethDominance = globalData?.market_cap_percentage?.eth?.toFixed(1) || '0';
-  const totalMarketCap = globalData?.total_market_cap?.usd || 0;
-  const total24hVolume = globalData?.total_volume?.usd || 0;
+  const quoteKey = currency === "INR" ? "inr" : "usd";
+  const totalMarketCap = globalData?.total_market_cap?.[quoteKey] || 0;
+  const total24hVolume = globalData?.total_volume?.[quoteKey] || 0;
   const marketCapChangePercentage = globalData?.market_cap_change_percentage_24h_usd?.toFixed(1) || '0';
   
   // Format large numbers without currency symbol
   const formatLargeNumber = (num: number) => {
-    const value = currency === 'INR' ? num * 83.12 : num;
+    const value = num;
     if (value >= 1e12) return `${(value / 1e12).toFixed(2)}T`;
     if (value >= 1e9) return `${(value / 1e9).toFixed(2)}B`;
     if (value >= 1e6) return `${(value / 1e6).toFixed(2)}M`;

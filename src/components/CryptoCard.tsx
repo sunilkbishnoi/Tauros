@@ -60,8 +60,8 @@ export function CryptoCard({
           <h3 className="text-lg font-bold">{symbol.toUpperCase()}</h3>
           <p className="text-sm text-muted-foreground">{name}</p>
         </div>
-        <div className="flex flex-col gap-2">
-          {onFavoriteClick && <button onClick={e => {
+          <div className="flex flex-col gap-2">
+          {onFavoriteClick && <button aria-label={isFavorite ? `Remove ${name} from favorites` : `Add ${name} to favorites`} onClick={e => {
           e.stopPropagation();
           onFavoriteClick(e);
         }} className="p-2 hover:bg-muted rounded-full transition-colors">
@@ -75,7 +75,7 @@ export function CryptoCard({
         <div className="flex justify-between items-center">
           <div className={`flex items-center ${change >= 0 ? "text-green-500" : "text-red-500"}`}>
             {change >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
-            <span className="ml-1">{Math.abs(change).toFixed(2)}%</span>
+            <span className="ml-1">{Number.isFinite(change) ? `${Math.abs(change).toFixed(2)}%` : "Unavailable"}</span>
           </div>
           <p className="text-sm text-muted-foreground">
             MCap: {formatMarketCap(marketCap, currency)}

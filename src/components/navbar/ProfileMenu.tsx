@@ -14,11 +14,7 @@ import {
 import { Link } from "react-router-dom";
 
 export function ProfileMenu() {
-  const { isAuthenticated, logout } = useAuth();
-  
-  if (!isAuthenticated) {
-    return null;
-  }
+  const { logout } = useAuth();
 
   return (
     <DropdownMenu>
@@ -28,7 +24,7 @@ export function ProfileMenu() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>Admin Account</DropdownMenuLabel>
+        <DropdownMenuLabel>Local demo</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>

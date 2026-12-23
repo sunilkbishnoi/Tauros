@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NewsItem } from "@/types/market";
+import { isSafeHttpUrl } from "@/utils/safeUrl";
 
 interface NewsCardProps {
   item: NewsItem;
@@ -40,11 +41,15 @@ export const NewsCard = ({ item, formatDate }: NewsCardProps) => {
             </Badge>
           ))}
         </div>
+        {isSafeHttpUrl(item.url) ? (
         <Button asChild variant="outline" className="w-full gap-2">
           <a href={item.url} target="_blank" rel="noopener noreferrer">
             Read More <ExternalLink className="h-4 w-4" />
           </a>
         </Button>
+        ) : (
+          <p className="text-sm text-muted-foreground">Source link unavailable</p>
+        )}
       </CardContent>
     </Card>
   );

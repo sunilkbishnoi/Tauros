@@ -5,7 +5,7 @@ import { useMarketData, useStockData } from "@/services/cryptoApi";
 import { useMarketStore } from "@/stores/marketStore";
 import { useToast } from "@/components/ui/use-toast";
 import { Heart, ArrowUp, ArrowDown } from "lucide-react";
-import { formatCurrency, formatMarketCap, CURRENCY_CONVERSION_RATE } from "@/utils/formatters";
+import { formatCurrency, formatMarketCap } from "@/utils/formatters";
 
 export default function Favorites() {
   const { favorites, removeFavorite, currency } = useMarketStore();
@@ -64,6 +64,7 @@ export default function Favorites() {
                   <button
                     onClick={() => handleRemoveFavorite(item.id, item.name)}
                     className="p-2 hover:bg-muted rounded-full transition-colors"
+                    aria-label={`Remove ${item.name} from favorites`}
                   >
                     <Heart className="h-4 w-4 fill-red-500 text-red-500" />
                   </button>
@@ -73,7 +74,7 @@ export default function Favorites() {
                   <div className="flex justify-between items-center">
                     <div className={`flex items-center ${item.price_change_percentage_24h >= 0 ? "text-green-500" : "text-red-500"}`}>
                       {item.price_change_percentage_24h >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
-                      <span className="ml-1">{Math.abs(item.price_change_percentage_24h).toFixed(2)}%</span>
+                      <span className="ml-1">{Number.isFinite(item.price_change_percentage_24h) ? `${Math.abs(item.price_change_percentage_24h).toFixed(2)}%` : "Unavailable"}</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       MCap: {formatMarketCap(item.market_cap, currency)}

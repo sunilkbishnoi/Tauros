@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 
 declare global {
   interface Window {
-    TradingView: any;
+    TradingView: unknown;
   }
 }
 
@@ -27,7 +27,7 @@ export function TradingViewWidget({ symbol, isStock = false }: TradingViewWidget
     const formatSymbol = () => {
       if (isStock) {
         // For Indian stocks, use BSE format
-        return `BSE:${symbol}`;
+        return `NSE:${symbol}`;
       } else {
         // For crypto, just use the clean symbol without prefixes or suffixes
         return symbol.toUpperCase()

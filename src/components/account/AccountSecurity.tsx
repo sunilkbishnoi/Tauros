@@ -15,15 +15,13 @@ export function AccountSecurity() {
   const { toast } = useToast();
   
   const handleToggleTwoFactor = () => {
-    if (!twoFactorEnabled) {
-      setShowQRCode(true);
-    } else {
-      setTwoFactorEnabled(false);
-      setShowQRCode(false);
-      toast({
-        description: "Two-factor authentication disabled",
-      });
-    }
+    toast({
+      title: "Unavailable",
+      description: "Two-factor authentication is not available because this demo has no account backend.",
+      variant: "destructive",
+    });
+    setTwoFactorEnabled(false);
+    setShowQRCode(false);
   };
   
   const handleEnableTwoFactor = (e: React.FormEvent) => {
@@ -37,18 +35,19 @@ export function AccountSecurity() {
       return;
     }
     
-    setTwoFactorEnabled(true);
-    setShowQRCode(false);
-    setVerificationCode("");
     toast({
-      description: "Two-factor authentication enabled",
+      title: "Unavailable",
+      description: "Two-factor authentication cannot be enabled without an account backend.",
+      variant: "destructive",
     });
   };
   
   const handleChangePassword = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      description: "Password updated successfully",
+      title: "Unavailable",
+      description: "Password changes are not available because this demo has no account backend.",
+      variant: "destructive",
     });
   };
   
@@ -179,7 +178,7 @@ export function AccountSecurity() {
                     <p className="text-xs text-muted-foreground">Delhi, India • Last active: 2 hours ago</p>
                   </div>
                 </div>
-                <Button variant="outline" size="sm">Sign Out</Button>
+                <Button variant="outline" size="sm" onClick={() => toast({ title: "Unavailable", description: "Device sessions are not available without an account backend.", variant: "destructive" })}>Sign Out</Button>
               </div>
               
               <div className="p-3 border rounded-md flex items-center justify-between">
@@ -190,7 +189,7 @@ export function AccountSecurity() {
                     <p className="text-xs text-muted-foreground">Jaipur, India • Last active: 5 days ago</p>
                   </div>
                 </div>
-                <Button variant="outline" size="sm">Sign Out</Button>
+                <Button variant="outline" size="sm" onClick={() => toast({ title: "Unavailable", description: "Device sessions are not available without an account backend.", variant: "destructive" })}>Sign Out</Button>
               </div>
             </div>
           </div>
@@ -204,7 +203,7 @@ export function AccountSecurity() {
                   <p className="text-sm text-red-500/90 mb-4">
                     Once you delete your account, there is no going back. Please be certain.
                   </p>
-                  <Button variant="destructive">Delete Account</Button>
+                  <Button variant="destructive" onClick={() => toast({ title: "Unavailable", description: "Account deletion is not available because this demo has no account backend.", variant: "destructive" })}>Delete Account</Button>
                 </div>
               </div>
             </div>

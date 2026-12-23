@@ -22,34 +22,28 @@ const FAQ = () => {
           <AccordionItem value="item-1">
             <AccordionTrigger className="text-lg font-medium">What is Tauros?</AccordionTrigger>
             <AccordionContent>
-              Tauros is a comprehensive platform that provides real-time cryptocurrency and stock market data. 
-              We combine powerful AI algorithms with market analytics to help users make informed trading decisions.
+              Tauros is a market dashboard demo for cryptocurrency and stock quotes, news, and a browser-only portfolio.
             </AccordionContent>
           </AccordionItem>
           
           <AccordionItem value="item-2">
             <AccordionTrigger className="text-lg font-medium">How is market data updated?</AccordionTrigger>
             <AccordionContent>
-              Our platform pulls data from multiple reliable sources and exchanges in real-time. 
-              Cryptocurrency data is updated every few seconds, while stock market data follows standard market updates.
+              Cryptocurrency quotes come from CoinGecko. Stock quotes and news are loaded through this site&apos;s market proxy. If a quote cannot be loaded, the app shows an unavailable state instead of invented prices.
             </AccordionContent>
           </AccordionItem>
           
           <AccordionItem value="item-3">
             <AccordionTrigger className="text-lg font-medium">Is Tauros free to use?</AccordionTrigger>
             <AccordionContent>
-              Yes, Tauros offers a free tier with essential features for casual traders. 
-              We also offer premium subscriptions for professional traders who need advanced analytics, 
-              additional technical indicators, and specialized AI insights.
+              This repository is a demo. Paid plans and checkout are not connected to a payment processor.
             </AccordionContent>
           </AccordionItem>
           
           <AccordionItem value="item-4">
             <AccordionTrigger className="text-lg font-medium">How accurate are the AI predictions?</AccordionTrigger>
             <AccordionContent>
-              Our AI models are trained on vast amounts of historical market data and continuously improved. 
-              While we strive for high accuracy, it's important to remember that all market predictions carry inherent uncertainty. 
-              Tauros's AI insights should be used as one of many tools in your investment decision-making process.
+              AI analysis is currently unavailable. It needs a server-side setup from the owner and does not run from a browser token.
             </AccordionContent>
           </AccordionItem>
           
@@ -64,17 +58,14 @@ const FAQ = () => {
           <AccordionItem value="item-6">
             <AccordionTrigger className="text-lg font-medium">How do I get started?</AccordionTrigger>
             <AccordionContent>
-              Simply browse to the Markets section to start exploring cryptocurrencies and stocks. 
-              No account is required for basic features, but creating an account allows you to save favorites and access personalized features.
+              Open Markets to view quotes. Favorites and portfolios are saved in this browser. There is no account sign-in yet.
             </AccordionContent>
           </AccordionItem>
           
           <AccordionItem value="item-7">
             <AccordionTrigger className="text-lg font-medium">Is my data secure?</AccordionTrigger>
             <AccordionContent>
-              We take data security seriously and employ industry-standard encryption and security practices. 
-              Your personal information is never shared with third parties without your explicit consent.
-              For more details, please refer to our Privacy Policy.
+              This demo keeps portfolio data in local storage and does not provide real account security controls. Read the Privacy Policy for the current data flow.
             </AccordionContent>
           </AccordionItem>
         </Accordion>

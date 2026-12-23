@@ -31,9 +31,9 @@ export default function Account() {
   
   const [activeTab, setActiveTab] = useState(getTabFromURL());
   const [formData, setFormData] = useState({
-    firstName: "Sunil",
-    lastName: "Bishnoi",
-    email: "sunil@example.com",
+    firstName: "Demo",
+    lastName: "User",
+    email: "demo@example.com",
     timezone: "Asia/Kolkata (GMT+5:30)",
     marketNotifications: true,
     portfolioUpdates: true
@@ -59,16 +59,16 @@ export default function Account() {
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      description: "Profile updated successfully",
+      title: "Local demo only",
+      description: "Profile changes stay in this browser session and are not saved to an account.",
     });
   };
   
   const handleLogout = () => {
     toast({
-      title: "Logging out",
-      description: "You have been successfully logged out.",
+      title: "No active session",
+      description: "There is no authenticated session to end.",
     });
-    // For demo purposes just show a toast
   };
   
   const setTab = (tab: string) => {
@@ -86,7 +86,7 @@ export default function Account() {
                 <div className="flex flex-col items-center space-y-4 py-6">
                   <Avatar className="h-24 w-24">
                     <AvatarImage src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" />
-                    <AvatarFallback>SB</AvatarFallback>
+                    <AvatarFallback>DU</AvatarFallback>
                   </Avatar>
                   <div className="space-y-1 text-center">
                     <h3 className="text-xl font-medium">{formData.firstName} {formData.lastName}</h3>

@@ -9,19 +9,20 @@ import { TradingViewWidget } from "./markets/TradingViewWidget";
 
 interface CryptoDetailProps {
   symbol: string;
+  ticker?: string;
   name: string;
   onBack: () => void;
 }
 
-export function CryptoDetail({ symbol, name, onBack }: CryptoDetailProps) {
+export function CryptoDetail({ symbol, ticker, name, onBack }: CryptoDetailProps) {
   const [timeframe, setTimeframe] = useState(7);
   const { toast } = useToast();
   const { currency } = useMarketStore();
 
   const handleAIAnalysis = () => {
     toast({
-      title: "AI Analysis",
-      description: `Analyzing ${name} (${symbol}) data...`,
+      title: "AI analysis unavailable",
+      description: "AI analysis needs a server-side setup from the owner. No request was sent.",
     });
   };
 
@@ -36,7 +37,7 @@ export function CryptoDetail({ symbol, name, onBack }: CryptoDetailProps) {
       </div>
 
       <div className="flex flex-col space-y-6">
-        <TradingViewWidget symbol={symbol} />
+        <TradingViewWidget symbol={ticker || symbol} />
         <CryptoStats
           timeframe={timeframe}
           currentPrice="Loading..."

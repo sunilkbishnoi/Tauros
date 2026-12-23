@@ -25,7 +25,7 @@ export function CryptoStats({
   timeframe,
   symbol,
 }: CryptoStatsProps) {
-  const { stats, loading } = useCryptoData(symbol, timeframe);
+  const { stats, loading, error } = useCryptoData(symbol, timeframe);
   const { analysisLoading, analysisResult, handleAIAnalysis } = useCryptoAnalysis(symbol);
   const { currency } = useMarketStore();
 
@@ -35,6 +35,10 @@ export function CryptoStats({
 
   if (loading) {
     return <div>Loading statistics...</div>;
+  }
+
+  if (error || !stats) {
+    return <div>Crypto statistics are unavailable right now.</div>;
   }
 
   return (

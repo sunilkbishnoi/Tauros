@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Home, BarChart2, Briefcase, Heart, Newspaper } from "lucide-react";
+import { Menu, Home, BarChart2, Briefcase, Heart, Newspaper, HelpCircle, Shield, User } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function MobileMenu() {
@@ -14,6 +14,11 @@ export function MobileMenu() {
     { name: "Portfolio", path: "/portfolio", icon: Briefcase },
     { name: "Favorites", path: "/favorites", icon: Heart },
     { name: "News", path: "/news", icon: Newspaper },
+    { name: "Account", path: "/account", icon: User },
+    { name: "FAQ", path: "/faq", icon: HelpCircle },
+    { name: "Help", path: "/help", icon: HelpCircle },
+    { name: "Privacy", path: "/privacy", icon: Shield },
+    { name: "Sign-in info", path: "/login", icon: User },
   ];
 
   return (

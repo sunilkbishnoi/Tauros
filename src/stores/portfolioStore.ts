@@ -84,6 +84,9 @@ export const usePortfolioStore = create<PortfolioStore>()(
       },
       
       addHolding: (portfolioId, holdingData) => {
+        if (![holdingData.quantity, holdingData.currentPrice, holdingData.averageBuyPrice].every((value) => Number.isFinite(value) && value > 0)) {
+          throw new Error("Quantity and prices must be positive numbers");
+        }
         const newHolding: PortfolioHolding = {
           id: uuidv4(),
           ...holdingData,
@@ -194,6 +197,13 @@ export const usePortfolioStore = create<PortfolioStore>()(
       },
       
       addTransaction: (portfolioId, holdingId, transaction) => {
+        if (![transaction.quantity, transaction.price].every((value) => Number.isFinite(value) && value > 0)) {
+          throw new Error("Quantity and price must be positive numbers");
+        }
+        const currentHolding = get().portfolios.find((portfolio) => portfolio.id === portfolioId)?.holdings.find((holding) => holding.id === holdingId);
+        if (transaction.type === "sell" && currentHolding && transaction.quantity > currentHolding.quantity) {
+          throw new Error("Cannot sell more than the current holding quantity");
+        }
         const newTransaction: Transaction = {
           id: uuidv4(),
           ...transaction

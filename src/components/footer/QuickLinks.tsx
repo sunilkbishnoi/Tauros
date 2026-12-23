@@ -36,6 +36,16 @@ export function QuickLinks({ onContactClick }: QuickLinksProps) {
           </Link>
         </li>
         <li>
+          <Link to="/help" className="text-muted-foreground hover:text-foreground transition-colors">
+            Help
+          </Link>
+        </li>
+        <li>
+          <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
+            Privacy
+          </Link>
+        </li>
+        <li>
           <button 
             onClick={onContactClick} 
             className="text-muted-foreground hover:text-foreground transition-colors"

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
-import { getAIAnalysis } from "@/services/aiAnalysis";
+import { AI_UNAVAILABLE_MESSAGE, getAIAnalysis } from "@/services/aiAnalysis";
 
 export function useStockAnalysis(symbol: string) {
   const [analysisLoading, setAnalysisLoading] = useState(false);
@@ -17,7 +17,7 @@ export function useStockAnalysis(symbol: string) {
       console.error('Error:', error);
       toast({
         title: "Error",
-        description: "Failed to fetch analysis. Please try again.",
+        description: error instanceof Error ? error.message : AI_UNAVAILABLE_MESSAGE,
         variant: "destructive",
       });
     } finally {

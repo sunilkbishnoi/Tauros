@@ -1,9 +1,9 @@
-
-import React, { createContext, useState, useContext, useEffect } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 import { useToast } from "@/components/ui/use-toast";
 
 interface AuthContextType {
   isAuthenticated: boolean;
+  authAvailable: boolean;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
 }
@@ -11,47 +11,31 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const { toast } = useToast();
 
-  // Check for existing auth token on mount
   useEffect(() => {
-    const token = localStorage.getItem("auth_token");
-    if (token) {
-      setIsAuthenticated(true);
-    }
+    localStorage.removeItem("auth_token");
   }, []);
 
-  const login = async (username: string, password: string): Promise<boolean> => {
-    // Static credentials check
-    if (username === "admin" && password === "password") {
-      // Store token in localStorage
-      localStorage.setItem("auth_token", "dummy_token_for_demo");
-      setIsAuthenticated(true);
-      
-      toast({
-        title: "Login successful",
-        description: "Welcome to Tauros",
-      });
-      
-      return true;
-    } else {
-      return false;
-    }
+  const login = async (): Promise<boolean> => {
+    toast({
+      title: "Sign-in unavailable",
+      description: "This demo has no identity provider. Screens stay available without a login.",
+      variant: "destructive",
+    });
+    return false;
   };
 
   const logout = () => {
     localStorage.removeItem("auth_token");
-    setIsAuthenticated(false);
-    
     toast({
-      title: "Logged out",
-      description: "You have been logged out successfully",
+      title: "No active session",
+      description: "There is no authenticated session to end.",
     });
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated: false, authAvailable: false, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
-import { queryStackAI } from "@/services/stackAiService";
+import { AI_UNAVAILABLE_MESSAGE, queryStackAI } from "@/services/stackAiService";
 
 export function useAIAnalysis() {
   const [activeAnalysis, setActiveAnalysis] = useState<{
@@ -50,11 +50,11 @@ export function useAIAnalysis() {
       } catch (error) {
         console.error('Error:', error);
         toast({
-          title: "Error",
-          description: "Failed to fetch analysis. Please try again.",
+          title: "AI analysis unavailable",
+          description: error instanceof Error ? error.message : AI_UNAVAILABLE_MESSAGE,
           variant: "destructive",
         });
-        setAnalysisResult("No analysis available");
+        setAnalysisResult(AI_UNAVAILABLE_MESSAGE);
         return null;
       } finally {
         setLoading(false);
