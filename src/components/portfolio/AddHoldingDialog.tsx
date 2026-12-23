@@ -209,8 +209,7 @@ export function AddHoldingDialog({
                                 ? 'text-green-500' 
                                 : 'text-red-500'
                             }`}>
-                              {crypto.price_change_percentage_24h >= 0 ? '+' : ''}
-                              {crypto.price_change_percentage_24h.toFixed(2)}%
+                              {Number.isFinite(crypto.price_change_percentage_24h) ? `${crypto.price_change_percentage_24h >= 0 ? '+' : ''}${crypto.price_change_percentage_24h.toFixed(2)}%` : "Unavailable"}
                             </div>
                           </div>
                         </div>
@@ -273,8 +272,7 @@ export function AddHoldingDialog({
                                 ? 'text-green-500' 
                                 : 'text-red-500'
                             }`}>
-                              {stock.price_change_percentage_24h >= 0 ? '+' : ''}
-                              {stock.price_change_percentage_24h.toFixed(2)}%
+                              {Number.isFinite(stock.price_change_percentage_24h) ? `${stock.price_change_percentage_24h >= 0 ? '+' : ''}${stock.price_change_percentage_24h.toFixed(2)}%` : "Unavailable"}
                             </div>
                           </div>
                         </div>

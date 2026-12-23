@@ -20,7 +20,7 @@ export const useMarketStore = create<MarketStore>()(
       activeTab: 'crypto',
       addFavorite: (id) =>
         set((state) => ({
-          favorites: [...state.favorites, id],
+          favorites: state.favorites.includes(id) ? state.favorites : [...state.favorites, id],
         })),
       removeFavorite: (id) =>
         set((state) => ({

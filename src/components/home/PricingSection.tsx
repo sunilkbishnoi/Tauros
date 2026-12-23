@@ -24,11 +24,12 @@ export function PricingSection() {
     setPaymentDialogOpen(true);
   };
   
-  const handlePaymentComplete = (method: string) => {
+  const handlePaymentComplete = (_method: string) => {
     setPaymentDialogOpen(false);
     toast({
-      title: "Payment initiated",
-      description: `Your ${selectedPlan} plan payment via ${method} has been initiated.`,
+      title: "Payments unavailable",
+      description: "This demo has no payment processor. No charge was made.",
+      variant: "destructive",
     });
   };
   

@@ -17,10 +17,7 @@ export const TypedLogoAnimation: React.FC<TypedLogoAnimationProps> = ({ onComple
   
   useEffect(() => {
     let currentIndex = 0;
-    let typingInterval: ReturnType<typeof setInterval>;
-    
-    // Start typing animation
-    typingInterval = setInterval(() => {
+    const typingInterval = setInterval(() => {
       if (currentIndex < logoText.length) {
         setText(logoText.substring(0, currentIndex + 1));
         currentIndex++;

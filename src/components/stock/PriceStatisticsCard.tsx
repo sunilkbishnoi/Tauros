@@ -5,7 +5,7 @@ import { BarChart3 } from "lucide-react";
 interface PriceStatisticsCardProps {
   volume: number;
   marketCap: number;
-  peRatio: number;
+  peRatio: number | null;
   formatCurrency: (value: number) => string;
 }
 
@@ -38,7 +38,7 @@ export function PriceStatisticsCard({
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">P/E Ratio</span>
             <span className="font-medium">
-              {peRatio.toFixed(2)}
+              {peRatio === null || !Number.isFinite(peRatio) ? "Unavailable" : peRatio.toFixed(2)}
             </span>
           </div>
         </div>

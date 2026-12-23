@@ -162,11 +162,9 @@ const NotFound = () => {
                   Back to Home
                 </Link>
               </Button>
-              <Button asChild variant="outline" onClick={() => window.history.back()}>
-                <button>
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Go Back
-                </button>
+              <Button variant="outline" onClick={() => window.history.back()}>
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Go Back
               </Button>
             </motion.div>
           </div>

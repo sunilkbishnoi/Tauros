@@ -41,7 +41,7 @@ export function Navbar({ onCurrencyChange }: { onCurrencyChange?: (currency: 'IN
           {location.pathname !== "/login" && (
             <Button variant="ghost" size="sm" asChild className="hidden md:flex items-center">
               <Link to="/login">
-                <LogIn className="mr-1 h-4 w-4" /> Login
+                <LogIn className="mr-1 h-4 w-4" /> Sign-in info
               </Link>
             </Button>
           )}

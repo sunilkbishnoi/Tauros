@@ -5,16 +5,25 @@ import { useToast } from "@/components/ui/use-toast";
 import { formatCurrency, formatMarketCap } from "@/utils/formatters";
 
 interface StocksListProps {
-  stockData: any[];
+  stockData?: Array<{
+    id: string;
+    symbol: string;
+    name: string;
+    current_price: number;
+    price_change_percentage_24h: number;
+    market_cap: number;
+  }>;
   stockLoading: boolean;
-  onSelectStock: (id: string, name: string) => void;
+  searchQuery?: string;
+  onSelectStock: (id: string, name: string, ticker: string) => void;
   formatNumber: (num: number) => string;
   onAIAnalysis: (type: 'stock', symbol: string) => void;
 }
 
 export function StocksList({ 
   stockData, 
-  stockLoading, 
+  stockLoading,
+  searchQuery = "",
   onSelectStock,
   formatNumber,
   onAIAnalysis 
@@ -33,8 +42,10 @@ export function StocksList({
     }
   };
 
-  // Take only the first 10 items from stockData
-  const limitedStockData = stockData?.slice(0, 10);
+  const visibleStockData = (stockData ?? []).filter((stock) => {
+    if (!searchQuery) return true;
+    return stock.name.toLowerCase().includes(searchQuery) || stock.symbol.toLowerCase().includes(searchQuery) || stock.id.toLowerCase().includes(searchQuery);
+  });
 
   return (
     <div className="space-y-4">
@@ -63,10 +74,10 @@ export function StocksList({
                 </div>
               </div>
             ))
-          : limitedStockData?.map((stock, index) => (
+          : visibleStockData.map((stock, index) => (
               <div
                 key={stock.id}
-                onClick={() => onSelectStock(stock.id, stock.name)}
+                onClick={() => onSelectStock(stock.id, stock.name, stock.symbol)}
                 className="p-6 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all cursor-pointer shadow-[4px_4px_12px_rgb(0_0_0/0.3)] hover:shadow-[6px_6px_16px_rgb(0_0_0/0.35)] hover:-translate-y-1 transform transition-transform duration-300 animate-fade-in dark:hover:bg-card/70 dark:hover:border-border/60 dark:hover:shadow-[6px_6px_16px_rgba(255,255,255,0.07)]"
                 style={{ 
                   animationDelay: `${index * 0.1}s`,
@@ -81,6 +92,7 @@ export function StocksList({
                   <button
                     onClick={(e) => handleFavoriteClick(e, stock.id)}
                     className="p-2 hover:bg-muted rounded-full transition-colors"
+                    aria-label={favorites.includes(stock.id) ? `Remove ${stock.name} from favorites` : `Add ${stock.name} to favorites`}
                   >
                     <Heart 
                       className={`h-4 w-4 ${favorites.includes(stock.id) ? "fill-red-500 text-red-500" : "text-muted-foreground"}`}
@@ -92,7 +104,7 @@ export function StocksList({
                   <div className="flex justify-between items-center">
                     <div className={`flex items-center ${stock.price_change_percentage_24h >= 0 ? "text-green-500" : "text-red-500"}`}>
                       {stock.price_change_percentage_24h >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
-                      <span className="ml-1">{Math.abs(stock.price_change_percentage_24h).toFixed(2)}%</span>
+                      <span className="ml-1">{Number.isFinite(stock.price_change_percentage_24h) ? `${Math.abs(stock.price_change_percentage_24h).toFixed(2)}%` : "Unavailable"}</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       MCap: {formatMarketCap(stock.market_cap, currency)}

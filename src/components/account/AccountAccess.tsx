@@ -228,7 +228,7 @@ export function AccountAccess() {
                   
                   <div className="flex mt-2">
                     <Input 
-                      value={showApiKey ? "sk_live_51NzuRTXpWSHKCFGaT3TgXdKvAdZ5PX" : "••••••••••••••••••••••••••••••••••"}
+                      value={showApiKey ? "demo-placeholder-not-a-real-key" : "••••••••••••••••••••••••••••••••••"}
                       readOnly
                       className="font-mono"
                     />
@@ -246,8 +246,8 @@ export function AccountAccess() {
                     </Button>
                   </div>
                   
-                  <p className="text-sm text-red-500 mt-2">
-                    Never share your API keys publicly. They provide full access to your account.
+                  <p className="text-sm text-muted-foreground mt-2">
+                    This is a demo placeholder, not a real API key. Key management is unavailable until a backend exists.
                   </p>
                 </div>
               )}

@@ -8,18 +8,19 @@ import { useToast } from "./ui/use-toast";
 
 interface StockDetailProps {
   symbol: string;
+  ticker?: string;
   name: string;
   onBack: () => void;
 }
 
-export function StockDetail({ symbol, name, onBack }: StockDetailProps) {
+export function StockDetail({ symbol, ticker, name, onBack }: StockDetailProps) {
   const [timeframe, setTimeframe] = useState(7);
   const { toast } = useToast();
 
   const handleAIAnalysis = () => {
     toast({
-      title: "AI Analysis",
-      description: `Analyzing ${name} (${symbol}) data...`,
+      title: "AI analysis unavailable",
+      description: "AI analysis needs a server-side setup from the owner. No request was sent.",
     });
   };
 
@@ -34,7 +35,7 @@ export function StockDetail({ symbol, name, onBack }: StockDetailProps) {
       </div>
 
       <div className="flex flex-col space-y-6">
-        <TradingViewWidget symbol={symbol} isStock={true} />
+        <TradingViewWidget symbol={ticker || symbol} isStock={true} />
         <StockStats
           timeframe={timeframe}
           currentPrice="Loading..."

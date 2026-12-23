@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CryptoDetail } from "@/components/CryptoDetail";
@@ -19,8 +20,12 @@ const Index = () => {
   const [selectedStock, setSelectedStock] = useState<string | null>(null);
   const [selectedCryptoName, setSelectedCryptoName] = useState<string>("");
   const [selectedStockName, setSelectedStockName] = useState<string>("");
-  const { data: cryptoData, isLoading: cryptoLoading } = useMarketData();
-  const { data: stockData, isLoading: stockLoading } = useStockData();
+  const [selectedCryptoTicker, setSelectedCryptoTicker] = useState<string>("");
+  const [selectedStockTicker, setSelectedStockTicker] = useState<string>("");
+  const { data: cryptoData, isLoading: cryptoLoading, error: cryptoError } = useMarketData();
+  const { data: stockData, isLoading: stockLoading, error: stockError } = useStockData();
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get("search")?.trim().toLowerCase() ?? "";
   const { toast } = useToast();
   const { currency, setCurrency, activeTab } = useMarketStore();
 
@@ -29,10 +34,10 @@ const Index = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleAIAnalysis = (type: 'technical' | 'sentiment' | 'prediction' | 'crypto' | 'stock', symbol: string) => {
+  const handleAIAnalysis = () => {
     toast({
-      title: "AI Analysis Initiated",
-      description: `Analyzing ${type === 'crypto' ? 'cryptocurrency' : type === 'stock' ? 'stock' : 'market'} ${symbol === 'global' ? 'trends' : symbol}...`,
+      title: "AI analysis unavailable",
+      description: "AI analysis needs a server-side setup from the owner. No request was sent.",
       duration: 3000,
     });
   };
@@ -62,39 +67,53 @@ const Index = () => {
         {selectedCrypto ? (
           <CryptoDetail
             symbol={selectedCrypto}
+            ticker={selectedCryptoTicker}
             name={selectedCryptoName}
             onBack={() => setSelectedCrypto(null)}
           />
         ) : selectedStock ? (
           <StockDetail
             symbol={selectedStock}
+            ticker={selectedStockTicker}
             name={selectedStockName}
             onBack={() => setSelectedStock(null)}
           />
         ) : (
           <MarketTabs>
             <TabsContent value="crypto" className="mt-0">
+              {cryptoError ? (
+                <p className="text-muted-foreground">Crypto quotes are unavailable right now.</p>
+              ) : (
               <MarketsList
                 cryptoData={cryptoData}
                 cryptoLoading={cryptoLoading}
-                onSelectCrypto={(id, name) => {
+                searchQuery={searchQuery}
+                onSelectCrypto={(id, name, ticker) => {
                   setSelectedCrypto(id);
                   setSelectedCryptoName(name);
+                  setSelectedCryptoTicker(ticker);
                 }}
               />
+              )}
             </TabsContent>
 
             <TabsContent value="stocks" className="mt-0">
+              {stockError ? (
+                <p className="text-muted-foreground">Stock quotes are unavailable right now.</p>
+              ) : (
               <StocksList
                 stockData={stockData}
                 stockLoading={stockLoading}
-                onSelectStock={(id, name) => {
+                searchQuery={searchQuery}
+                onSelectStock={(id, name, ticker) => {
                   setSelectedStock(id);
                   setSelectedStockName(name);
+                  setSelectedStockTicker(ticker);
                 }}
                 formatNumber={formatNumber}
                 onAIAnalysis={handleAIAnalysis}
               />
+              )}
             </TabsContent>
           </MarketTabs>
         )}

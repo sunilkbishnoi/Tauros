@@ -25,7 +25,7 @@ export default function PortfolioDetail() {
   const { toast } = useToast();
   const navigate = useNavigate();
   
-  const { portfolios, deletePortfolio } = usePortfolioStore();
+  const { portfolios, deletePortfolio, updatePortfolio } = usePortfolioStore();
   const portfolio = portfolios.find(p => p.id === id);
   
   const [addHoldingOpen, setAddHoldingOpen] = useState(false);
@@ -44,6 +44,51 @@ export default function PortfolioDetail() {
     }
   }, [id, portfolio, navigate, toast]);
   
+  const handleExportPortfolio = () => {
+    if (!portfolio) return;
+    const rows = [
+      ["Portfolio", portfolio.name],
+      ["Currency", portfolio.currency],
+      ["Total Value", String(portfolio.totalValue)],
+      [],
+      ["Asset", "Symbol", "Quantity", "Average Buy Price", "Current Price", "Value"],
+      ...portfolio.holdings.map((holding) => [
+        holding.asset.name,
+        holding.asset.symbol,
+        String(holding.quantity),
+        String(holding.averageBuyPrice),
+        String(holding.currentPrice),
+        String(holding.value),
+      ]),
+    ];
+    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${portfolio.name.replace(/\s+/g, "-").toLowerCase()}-portfolio.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ description: "Portfolio exported as CSV" });
+  };
+
+  const handleSharePortfolio = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast({ description: "Portfolio link copied. This demo stores portfolio data only in this browser." });
+    } catch {
+      toast({ description: "Could not copy the portfolio link", variant: "destructive" });
+    }
+  };
+
+  const handleEditPortfolio = () => {
+    if (!portfolio) return;
+    const nextName = window.prompt("Portfolio name", portfolio.name);
+    if (!nextName || !nextName.trim()) return;
+    updatePortfolio(portfolio.id, { name: nextName.trim() });
+    toast({ description: "Portfolio name updated" });
+  };
+
   const handleDeletePortfolio = () => {
     if (id) {
       deletePortfolio(id);
@@ -90,7 +135,7 @@ export default function PortfolioDetail() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="sm" className="gap-1">
+                    <Button variant="outline" size="sm" className="gap-1" onClick={handleExportPortfolio}>
                       <Download className="h-4 w-4" />
                       Export
                     </Button>
@@ -102,7 +147,7 @@ export default function PortfolioDetail() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="sm" className="gap-1">
+                    <Button variant="outline" size="sm" className="gap-1" onClick={handleSharePortfolio}>
                       <Share className="h-4 w-4" />
                       Share
                     </Button>
@@ -114,7 +159,7 @@ export default function PortfolioDetail() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="default" size="sm" className="gap-1">
+                    <Button variant="default" size="sm" className="gap-1" onClick={handleEditPortfolio}>
                       <Edit className="h-4 w-4" />
                       Edit
                     </Button>
@@ -314,7 +359,15 @@ export default function PortfolioDetail() {
                         </SelectItem>
                       ))}
                     </Select>
-                    <Button className="gap-1" disabled={portfolio.holdings.length === 0}>
+                    <Button
+                      className="gap-1"
+                      disabled={portfolio.holdings.length === 0}
+                      onClick={() => {
+                        if (portfolio.holdings[0]) {
+                          openAddTransactionDialog(portfolio.holdings[0]);
+                        }
+                      }}
+                    >
                       <Plus className="h-4 w-4" />
                       New Transaction
                     </Button>

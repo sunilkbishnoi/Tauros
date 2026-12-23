@@ -26,7 +26,7 @@ export function useSpeechRecognition(onResult?: (transcript: string) => void): S
       return;
     }
 
-    const recognition = new (window as any).webkitSpeechRecognition();
+    const recognition = new window.webkitSpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.lang = 'en-US';
@@ -48,10 +48,10 @@ export function useSpeechRecognition(onResult?: (transcript: string) => void): S
       }
     };
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event: SpeechRecognitionEvent) => {
       toast({
         title: "Speech Recognition Error",
-        description: event.error,
+        description: String(event.error),
         variant: "destructive"
       });
       setIsListening(false);

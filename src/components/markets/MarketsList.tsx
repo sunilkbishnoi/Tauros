@@ -2,14 +2,16 @@
 import { CryptoCard } from "@/components/CryptoCard";
 import { useMarketStore } from "@/stores/marketStore";
 import { useToast } from "@/components/ui/use-toast";
+import { CryptoData } from "@/types/market";
 
 interface MarketsListProps {
-  cryptoData: any[];
+  cryptoData?: CryptoData[];
   cryptoLoading: boolean;
-  onSelectCrypto: (id: string, name: string) => void;
+  searchQuery?: string;
+  onSelectCrypto: (id: string, name: string, ticker: string) => void;
 }
 
-export function MarketsList({ cryptoData, cryptoLoading, onSelectCrypto }: MarketsListProps) {
+export function MarketsList({ cryptoData, cryptoLoading, searchQuery = "", onSelectCrypto }: MarketsListProps) {
   const { favorites, addFavorite, removeFavorite } = useMarketStore();
   const { toast } = useToast();
 
@@ -24,8 +26,10 @@ export function MarketsList({ cryptoData, cryptoLoading, onSelectCrypto }: Marke
     }
   };
 
-  // Take only the first 10 items from cryptoData
-  const limitedCryptoData = cryptoData?.slice(0, 10);
+  const visibleCryptoData = (cryptoData ?? []).filter((crypto) => {
+    if (!searchQuery) return true;
+    return crypto.name.toLowerCase().includes(searchQuery) || crypto.symbol.toLowerCase().includes(searchQuery) || crypto.id.toLowerCase().includes(searchQuery);
+  });
 
   return (
     <div className="space-y-4">
@@ -51,7 +55,7 @@ export function MarketsList({ cryptoData, cryptoLoading, onSelectCrypto }: Marke
                 isLoading
               />
             ))
-          : limitedCryptoData?.map((crypto, index) => (
+          : visibleCryptoData.map((crypto, index) => (
               <CryptoCard
                 key={crypto.id}
                 symbol={crypto.symbol}
@@ -59,7 +63,7 @@ export function MarketsList({ cryptoData, cryptoLoading, onSelectCrypto }: Marke
                 price={crypto.current_price}
                 change={crypto.price_change_percentage_24h}
                 marketCap={crypto.market_cap}
-                onClick={() => onSelectCrypto(crypto.id, crypto.name)}
+                onClick={() => onSelectCrypto(crypto.id, crypto.name, crypto.symbol)}
                 isFavorite={favorites.includes(crypto.id)}
                 onFavoriteClick={(e) => handleFavoriteClick(e, crypto.id)}
                 animationDelay={index * 0.1}

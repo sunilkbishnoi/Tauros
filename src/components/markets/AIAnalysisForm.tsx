@@ -125,7 +125,7 @@ export function AIAnalysisForm({ onSubmit, onVoiceInput }: AIAnalysisFormProps) 
         
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="w-full sm:w-1/3">
-            <Select value={analysisType} onValueChange={(value: any) => setAnalysisType(value)}>
+            <Select value={analysisType} onValueChange={(value: 'technical' | 'sentiment' | 'prediction' | 'crypto' | 'stock') => setAnalysisType(value)}>
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Analysis Type" />
               </SelectTrigger>

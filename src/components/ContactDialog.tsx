@@ -38,30 +38,13 @@ export function ContactDialog({ open, onOpenChange }: ContactDialogProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      
-      toast({
-        title: "Message sent!",
-        description: "We'll get back to you as soon as possible.",
-      });
-      
-      // Reset form after 1.5 seconds
-      setTimeout(() => {
-        setIsSuccess(false);
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: ""
-        });
-        onOpenChange(false);
-      }, 1500);
-    }, 1500);
+    setIsSubmitting(false);
+    setIsSuccess(false);
+    toast({
+      title: "Contact form unavailable",
+      description: "This demo has no contact backend, so the message was not sent.",
+      variant: "destructive",
+    });
   };
 
   return (

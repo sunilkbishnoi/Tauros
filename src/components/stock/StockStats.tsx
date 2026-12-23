@@ -24,7 +24,7 @@ export function StockStats({
   timeframe,
   symbol,
 }: StockStatsProps) {
-  const { stats, loading } = useStockData(symbol, timeframe);
+  const { stats, loading, error } = useStockData(symbol, timeframe);
   const { analysisLoading, analysisResult, handleAIAnalysis } = useStockAnalysis(symbol);
   const { currency } = useMarketStore();
 
@@ -34,6 +34,10 @@ export function StockStats({
 
   if (loading) {
     return <div>Loading statistics...</div>;
+  }
+
+  if (error || !stats) {
+    return <div>Stock statistics are unavailable right now.</div>;
   }
 
   return (

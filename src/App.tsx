@@ -1,13 +1,12 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { TypedLogoAnimation } from "./components/TypedLogoAnimation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Home from "./pages/Home";
 import Index from "./pages/Index";
 import Favorites from "./pages/Favorites";
@@ -20,18 +19,22 @@ import Portfolio from "./pages/Portfolio";
 import PortfolioDetail from "./pages/PortfolioDetail";
 import Account from "./pages/Account";
 import Login from "./pages/Login";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
 const AppRoutes = () => {
-  const [showAnimation, setShowAnimation] = useState(true);
-  
+  const [showAnimation, setShowAnimation] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.location.pathname === "/" && sessionStorage.getItem("tauros-splash-seen") !== "1";
+  });
+
   const handleAnimationComplete = () => {
+    sessionStorage.setItem("tauros-splash-seen", "1");
     setShowAnimation(false);
   };
-  
+
   if (showAnimation) {
     return <TypedLogoAnimation onComplete={handleAnimationComplete} />;
   }
@@ -49,10 +52,10 @@ const AppRoutes = () => {
       <Route path="/account/membership" element={<ProtectedRoute><Account /></ProtectedRoute>} />
       <Route path="/account/access" element={<ProtectedRoute><Account /></ProtectedRoute>} />
       <Route path="/account/security" element={<ProtectedRoute><Account /></ProtectedRoute>} />
-      <Route path="*" element={<NotFound />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/help" element={<HelpCenter />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

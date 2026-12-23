@@ -33,29 +33,19 @@ export function PortfolioPerformance({ portfolio }: PortfolioPerformanceProps) {
       }));
   }, [portfolio.holdings]);
 
-  // Generate random historical data for demonstration
-  const generateHistoricalData = () => {
-    const data = [];
-    let value = portfolio.totalValue * 0.8;
-    
-    for (let i = 30; i >= 0; i--) {
-      // Random daily change (-2% to +2%)
-      const change = (Math.random() * 4 - 2) / 100;
-      value = value * (1 + change);
-      
-      data.push({
-        date: new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        value: value,
-      });
+  const lineData = useMemo(() => {
+    const dates = portfolio.holdings.flatMap((holding) => holding.transactions.map((tx) => tx.date));
+    if (!dates.length) {
+      return [{
+        date: new Date().toISOString().split("T")[0],
+        value: portfolio.totalValue,
+      }];
     }
-    
-    // End with the current value
-    data[data.length - 1].value = portfolio.totalValue;
-    
-    return data;
-  };
-
-  const lineData = useMemo(() => generateHistoricalData(), [portfolio.totalValue]);
+    return [{
+      date: new Date().toISOString().split("T")[0],
+      value: portfolio.totalValue,
+    }];
+  }, [portfolio.holdings, portfolio.totalValue]);
 
   // Calculate top performing assets
   const topPerformers = useMemo(() => {

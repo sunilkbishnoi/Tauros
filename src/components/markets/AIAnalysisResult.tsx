@@ -13,7 +13,7 @@ interface AIAnalysisResultProps {
 }
 
 export function AIAnalysisResult({ type, symbol, onBack }: AIAnalysisResultProps) {
-  const [analysisData, setAnalysisData] = useState<any>(null);
+  const [analysisData, setAnalysisData] = useState<Record<string, string> | null>(null);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
 
